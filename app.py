@@ -271,25 +271,39 @@ with tab_chat:
             st.write(question)
 
         with st.chat_message("assistant"):
-            try:
-                with st.spinner("Агенты обрабатывают вопрос..."):
-                    result = run_pipeline(
-                        question,
-                        model,
-                        use_judge
-                    )
+            if not ollama_available:
+                demo_answer = (
+                    "Это демо-версия. "
+                    "Полноценный ассистент работает локально, см. README."
+                )
 
                 st.session_state.messages.append({
                     "role": "assistant",
-                    "content": result["final"],
-                    "result": result,
-                    "use_judge": use_judge
+                    "content": demo_answer
                 })
 
                 st.rerun()
 
-            except Exception as error:
-                show_error(error)
+            else:
+                try:
+                    with st.spinner("Агенты обрабатывают вопрос..."):
+                        result = run_pipeline(
+                            question,
+                            model,
+                            use_judge
+                        )
+
+                    st.session_state.messages.append({
+                        "role": "assistant",
+                        "content": result["final"],
+                        "result": result,
+                        "use_judge": use_judge
+                    })
+
+                    st.rerun()
+
+                except Exception as error:
+                    show_error(error)
 
 
 # Вкладка оценки

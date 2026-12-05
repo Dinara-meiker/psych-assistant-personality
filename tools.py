@@ -19,10 +19,15 @@ def lookup_glossary(term: str) -> str:
         if not isinstance(glossary, dict):
             return "Некорректный формат глоссария."
 
-        return glossary.get(
-            term.strip().lower(),
-            f"Термин {term} не найден в глоссарии."
-        )
+        normalized_term = term.strip().lower().replace("-", "")
+
+        for key, definition in glossary.items():
+            normalized_key = key.strip().lower().replace("-", "")
+
+            if normalized_key == normalized_term:
+                return definition
+
+        return f"Термин {term} не найден в глоссарии."
 
     except FileNotFoundError:
         return "Файл глоссария не найден."

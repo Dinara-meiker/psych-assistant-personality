@@ -84,6 +84,9 @@ def show_error(error):
 
 # Отображение результата работы агентов
 def show_result(result, show_steps, use_judge):
+    if result.get("answer_steps") and result["answer_steps"][0]["step"] == 0:
+        with st.expander("Источники RAG"):
+            st.write(result["answer_steps"][0]["tool_calls"][0]["result"])
     col1, col2, col3 = st.columns(3)
 
     # Первая колонка — Ответчик

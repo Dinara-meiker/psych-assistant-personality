@@ -36,11 +36,12 @@ def run_pipeline(
         }
 
     # Проверяем первоначальный ответ
-    critique = critic_agent(question, answer, model)
+    context = answer_steps[0]["tool_calls"][0]["result"]
+    critique = critic_agent(question, answer, model, context)
 
     # Исправляем ответ с учётом замечаний Критика
     final_answer = corrector_agent(
-        question, answer, critique, model
+        question, answer, critique, model, context
     )
 
     # Вызываем Судью, если он включён в настройках

@@ -5,7 +5,7 @@ import requests
 
 
 def main():
-    folder = Path(__file__).resolve().parent / 'data' / 'documents'
+    folder = Path(__file__).resolve().parent / 'data'
     folder.mkdir(exist_ok=True)
     url = 'https://www.gutenberg.org/cache/epub/55262/pg55262.txt'
     response = requests.get(url, timeout=90)
